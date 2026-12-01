@@ -1,21 +1,11 @@
 class Solution:
-    def twoSum(self, nums: List[int], target: int) -> List[int]:
-        # n = len(nums)
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+        seen = {}
 
-        # for i in range(n):
-        #     for j in range(i+1, n):
-        #         if nums[i] + nums[j] == target:
-        #             return [i,j]
-        
-        # this was brute force approach
+        for i, num in enumerate(nums):
+            complement = target - num
 
+            if complement in seen:
+                return [seen[complement], i]
 
-        n = len(nums)
-        hashmap = {}
-        for i in range(n):
-            complement = target - nums[i]
-
-            if complement in hashmap:
-                return [hashmap[complement], i]
-
-            hashmap[nums[i]] = i
+            seen[num] = i
